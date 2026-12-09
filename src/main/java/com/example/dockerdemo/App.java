@@ -15,7 +15,8 @@ public class App {
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.createContext("/", exchange -> {
-            String body = "docker-demo is running\n";
+            String pod = System.getenv("HOSTNAME");
+            String body = "docker-demo is running on " + pod + "\n";
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "text/plain; charset=utf-8");
             exchange.sendResponseHeaders(200, bytes.length);
